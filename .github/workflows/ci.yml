@@ -90,6 +90,7 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
+      # The smoke test runs on the newest Bun release on purpose; test-bun covers the two most recent minor lines.
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: latest
