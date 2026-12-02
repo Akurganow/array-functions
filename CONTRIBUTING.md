@@ -20,18 +20,18 @@ npm ci
 
 ## Scripts
 
-| Command                             | What it does                                                                                                                             |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run check`                     | Runs everything below in order: lint, typecheck, tests, build and package checks.                                                        |
-| `npm run lint` / `npm run lint:fix` | [Biome](https://biomejs.dev/): lint, formatting and import order in one pass. Warnings fail the check (`info`-level diagnostics do not). |
-| `npm run format`                    | Rewrites files with the Biome formatter (tabs, single quotes, semicolons only where ASI needs them).                                     |
-| `npm run typecheck`                 | `tsc --noEmit` over sources, tests and the TypeScript config files.                                                                      |
-| `npm test` / `npm run test:watch`   | Unit and type tests with [Vitest](https://vitest.dev/) on Node.js.                                                                       |
-| `npm run test:coverage`             | The same with V8 coverage. Coverage must stay at 100 %.                                                                                  |
-| `npm run test:bun`                  | The same test files on Bun's built-in runner (`bun test`).                                                                               |
-| `npm run build`                     | Builds ESM, CommonJS and type declarations into `dist/` with [tsdown](https://tsdown.dev/).                                              |
-| `npm run check:package`             | Validates the published package with [publint](https://publint.dev/) and [Are the types wrong?](https://arethetypeswrong.github.io/).    |
-| `npm run smoke`                     | Loads the built package on Node.js and Bun and exercises every export.                                                                   |
+| Command                             | What it does                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run check`                     | Runs lint, typecheck, tests with coverage (`test:coverage`), build and package checks, in that order. Fails if coverage drops below 100 %. |
+| `npm run lint` / `npm run lint:fix` | [Biome](https://biomejs.dev/): lint, formatting and import order in one pass. Warnings fail the check (`info`-level diagnostics do not).   |
+| `npm run format`                    | Rewrites files with the Biome formatter (tabs, single quotes, semicolons only where ASI needs them).                                       |
+| `npm run typecheck`                 | `tsc --noEmit` over sources, tests and the TypeScript config files.                                                                        |
+| `npm test` / `npm run test:watch`   | Unit and type tests with [Vitest](https://vitest.dev/) on Node.js.                                                                         |
+| `npm run test:coverage`             | The same with V8 coverage. Coverage must stay at 100 %.                                                                                    |
+| `npm run test:bun`                  | The same test files on Bun's built-in runner (`bun test`).                                                                                 |
+| `npm run build`                     | Builds ESM, CommonJS and type declarations into `dist/` with [tsdown](https://tsdown.dev/).                                                |
+| `npm run check:package`             | Validates the published package with [publint](https://publint.dev/) and [Are the types wrong?](https://arethetypeswrong.github.io/).      |
+| `npm run smoke`                     | Loads the built package on Node.js and Bun and exercises every export.                                                                     |
 
 ## How the cross-runtime tests work
 
@@ -63,7 +63,8 @@ that must be disabled needs a fix or a deletion, not a skip.
   preset is not used: on this code base it reports framework-specific rules (Qwik), style rules that contradict the
   module layout (`noDefaultExport`, `noMagicNumbers`) and false positives; strictness is added rule by rule instead.
   `nursery` rules are not enabled because they are excluded from Biome's semantic versioning. The Biome version is
-  pinned exactly, as its docs recommend, because even patch releases can change formatting.
+  pinned exactly, as its docs recommend, because even patch releases can change formatting. The formatter also covers
+  Markdown and YAML; `CHANGELOG.md` is excluded because release-it writes it.
 - `typescript` is the native TypeScript 7 compiler. It is used for type-checking only (`tsc --noEmit`). Because
   `isolatedDeclarations` is enabled, tsdown generates the declaration bundle with its own Oxc generator, so the
   published `.d.ts` files do not depend on the TypeScript version. `npm run typecheck` guarantees the declarations are
@@ -90,7 +91,9 @@ A `feat` bumps the minor version, a `fix` the patch version, and a `BREAKING CHA
 
 - Open the pull request against `main`.
 - CI runs lint, typecheck, the Node.js (22, 24 and 26) and Bun (two most recent minor lines) test matrix on
-  Linux, macOS and Windows, and a package verification job. All of them must pass.
+  Linux, macOS and Windows, and a package verification job. All of them must pass. The package job smoke-tests the
+  build on the Node.js version in `.node-version` and on the newest Bun release, so a new Bun minor line is exercised
+  before the test matrix is bumped.
 - Dependency updates are proposed weekly by [Dependabot](https://docs.github.com/en/code-security/dependabot) with a
   14-day cooldown after each release; they are reviewed and merged by hand. Biome and TypeScript are excluded from the
   grouped PR and updated one at a time.

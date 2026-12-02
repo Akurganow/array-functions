@@ -8,7 +8,7 @@
 A small, dependency-free set of typed helpers for working with arrays of objects: sorting, grouping, deduplicating and
 checking whether an array is already sorted.
 
-- **Zero dependencies**, under 3 kB gzipped.
+- **Zero dependencies**, about 3.5 kB gzipped per bundle (ESM or CommonJS), about 1 kB once minified and gzipped.
 - **ESM and CommonJS** builds with bundled type declarations.
 - **Runs everywhere**: tested on Node.js and Bun across Linux, macOS and Windows.
 - **Pure functions**: inputs are never mutated.
@@ -61,7 +61,9 @@ const { sortBy } = require('@plq/array-functions')
 Returns a **new** array of objects sorted by `key`. The input is left untouched and the sort is stable.
 `key` must point to a `string`, a `number`, or a function returning one of those. The function is called and its
 return value is used for comparison. `NaN` values compare equal to everything, so their position in the result is
-unspecified (as in 1.x).
+unspecified (as in 1.x). `undefined` elements and holes move to the end without being compared. Unlike
+`Array.prototype.sort`, which keeps holes, the result has an explicit `undefined` where the input had a hole. Empty and
+single-element arrays are returned as a copy without validation.
 
 ```typescript
 import { sortBy } from '@plq/array-functions'
@@ -82,13 +84,15 @@ sortBy([{ createdAt: () => 20 }, { createdAt: () => 10 }], 'createdAt', 'asc')
 // [{ createdAt: [Function] /* 10 */ }, { createdAt: [Function] /* 20 */ }]
 ```
 
+Throws a `TypeError('Array is not an array of objects.')` when an array of two or more elements contains `null`.
 Throws a `TypeError` when two compared values have different types (for example a `string` and a `number`).
 
 #### `isSortedBy(array, key, order?)`
 
 Checks whether an array of objects is sorted by `key`. Equal neighbours count as sorted. Empty and single-element
-arrays are always sorted. `NaN` never compares as sorted against a neighbour, so an array of two or more elements
-that contains `NaN` is never considered sorted.
+arrays are always sorted and are not validated, so at run time `isSortedBy([null], 'id')` returns `true`. `NaN` never
+compares as sorted against a neighbour, so an array of two or more elements that contains `NaN` is never considered
+sorted.
 
 ```typescript
 import { isSortedBy } from '@plq/array-functions'
@@ -104,7 +108,8 @@ isSortedBy(array, 'id', 'asc')   // true
 isSortedBy(array, 'name', 'asc') // false
 ```
 
-Throws a `TypeError` when the array contains a non-object or when neighbouring values have different types.
+Throws a `TypeError` when an array of two or more elements contains a non-object, or when neighbouring values have
+different types.
 
 #### `isSortedValues(values, order?)`
 
@@ -119,6 +124,9 @@ isSortedValues([1, 2, 3], 'asc')     // true
 isSortedValues(['a', 'c', 'b'], 'asc') // false
 ```
 
+Throws a `TypeError` when neighbouring values have different types. In an array of two or more elements, a hole or an
+`undefined` element also throws.
+
 #### `compareValues(a, b, order?)`
 
 A comparator for `Array.prototype.sort`. Strings are compared with `localeCompare`, numbers arithmetically.
@@ -128,8 +136,8 @@ treated as equal and `0` is returned.
 ```typescript
 import { compareValues } from '@plq/array-functions'
 
-['b', 'c', 'a'].sort((a, b) => compareValues(a, b, 'asc')) // ['a', 'b', 'c']
-[1, 3, 2].sort(compareValues)                                // [3, 2, 1]
+const letters = ['b', 'c', 'a'].sort((a, b) => compareValues(a, b, 'asc')) // ['a', 'b', 'c']
+const numbers = [1, 3, 2].sort(compareValues)                                // [3, 2, 1]
 ```
 
 ### Reading values
@@ -179,7 +187,9 @@ splitByKeyValue(array, 'name')
 
 #### `filterBySameKeyValue(value, index, array, key)`
 
-A predicate for `Array.prototype.filter` that keeps only the first object for each distinct value of `key`.
+A predicate for `Array.prototype.filter` that keeps only the first object for each distinct value of `key`. Values
+are compared like `Set` does (SameValueZero): `NaN` matches `NaN`, `0` matches `-0`, `1` and `'1'` differ, and objects
+match only by reference.
 
 ```typescript
 import { filterBySameKeyValue } from '@plq/array-functions'
@@ -211,7 +221,8 @@ createBalancedArray(3, -5) // [-2, -2, -1]
 createBalancedArray(0, 10) // []
 ```
 
-Throws a `RangeError` when `length` or `sum` is not an integer.
+Throws a `RangeError` when `length` is not an integer. For a positive `length`, it also throws when `length` or
+`sum` is not a safe integer (`Number.isSafeInteger`). A zero or negative `length` returns `[]` without checking `sum`.
 
 ### Types
 
