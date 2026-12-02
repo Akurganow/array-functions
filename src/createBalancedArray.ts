@@ -3,13 +3,14 @@
  *
  * - The remainder that cannot be split evenly is spread one unit at a time from the start of the array.
  * - A negative `sum` produces non-positive elements.
- * - A zero or negative `length` produces an empty array.
+ * - A zero or negative `length` produces an empty array without validating `sum`.
  *
  * @param length The number of elements. Must be an integer.
  * @param sum The sum of all elements. Must be a safe integer.
  * @returns The balanced array.
- * @throws {RangeError} If `length` or `sum` is not an integer, or if either is above `Number.MAX_SAFE_INTEGER`
- * in absolute value, where the result could no longer add up to `sum` exactly.
+ * @throws {RangeError} If `length` is not an integer. If `length` is positive, also if `length` is not a safe
+ * integer or `sum` is not a safe integer (above `Number.MAX_SAFE_INTEGER` in absolute value the arithmetic is no
+ * longer exact, so the result is not guaranteed to add up to `sum`).
  *
  * @example
  * createBalancedArray(5, 10) // [2, 2, 2, 2, 2]
