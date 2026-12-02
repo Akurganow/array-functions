@@ -20,18 +20,18 @@ npm ci
 
 ## Scripts
 
-| Command | What it does |
-| ------- | ------------ |
-| `npm run check` | Runs everything below in order: lint, typecheck, tests, build and package checks. |
+| Command                             | What it does                                                                                                                             |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`                     | Runs everything below in order: lint, typecheck, tests, build and package checks.                                                        |
 | `npm run lint` / `npm run lint:fix` | [Biome](https://biomejs.dev/): lint, formatting and import order in one pass. Warnings fail the check (`info`-level diagnostics do not). |
-| `npm run format` | Rewrites files with the Biome formatter (tabs, single quotes, semicolons only where ASI needs them). |
-| `npm run typecheck` | `tsc --noEmit` over sources, tests and the TypeScript config files. |
-| `npm test` / `npm run test:watch` | Unit and type tests with [Vitest](https://vitest.dev/) on Node.js. |
-| `npm run test:coverage` | The same with V8 coverage. Coverage must stay at 100 %. |
-| `npm run test:bun` | The same test files on Bun's built-in runner (`bun test`). |
-| `npm run build` | Builds ESM, CommonJS and type declarations into `dist/` with [tsdown](https://tsdown.dev/). |
-| `npm run check:package` | Validates the published package with [publint](https://publint.dev/) and [Are the types wrong?](https://arethetypeswrong.github.io/). |
-| `npm run smoke` | Loads the built package on Node.js and Bun and exercises every export. |
+| `npm run format`                    | Rewrites files with the Biome formatter (tabs, single quotes, semicolons only where ASI needs them).                                     |
+| `npm run typecheck`                 | `tsc --noEmit` over sources, tests and the TypeScript config files.                                                                      |
+| `npm test` / `npm run test:watch`   | Unit and type tests with [Vitest](https://vitest.dev/) on Node.js.                                                                       |
+| `npm run test:coverage`             | The same with V8 coverage. Coverage must stay at 100 %.                                                                                  |
+| `npm run test:bun`                  | The same test files on Bun's built-in runner (`bun test`).                                                                               |
+| `npm run build`                     | Builds ESM, CommonJS and type declarations into `dist/` with [tsdown](https://tsdown.dev/).                                              |
+| `npm run check:package`             | Validates the published package with [publint](https://publint.dev/) and [Are the types wrong?](https://arethetypeswrong.github.io/).    |
+| `npm run smoke`                     | Loads the built package on Node.js and Bun and exercises every export.                                                                   |
 
 ## How the cross-runtime tests work
 
@@ -127,7 +127,7 @@ One-time setup:
   `Akurganow/array-functions` with the workflow file `publish.yml` and the environment `npm`, and create a matching
   `npm` environment in the GitHub repository settings.
 - **`RELEASE_TOKEN`**: `main` is protected, and the default `GITHUB_TOKEN` cannot push the release commit and tag to
-  it. Create a fine-grained personal access token restricted to this repository with *Contents: read and write* and
+  it. Create a fine-grained personal access token restricted to this repository with _Contents: read and write_ and
   nothing else (the token owner must be allowed to bypass the branch rule) and store it as the `RELEASE_TOKEN`
   repository secret. The `Release` workflow hands it to git only for the push step, after dependencies are installed
   and the checks have run; the GitHub release and the npm publish do not use it.

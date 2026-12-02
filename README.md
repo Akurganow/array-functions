@@ -236,9 +236,9 @@ narrowed array.
 
 ## Supported runtimes
 
-| Runtime | Versions tested | Platforms |
-| ------- | --------------- | --------- |
-| Node.js | active LTS and latest (currently 24 and 26) | Linux, macOS, Windows |
+| Runtime | Versions tested                                     | Platforms             |
+| ------- | --------------------------------------------------- | --------------------- |
+| Node.js | active LTS and latest (currently 24 and 26)         | Linux, macOS, Windows |
 | Bun     | two most recent minor lines (currently 1.3 and 1.4) | Linux, macOS, Windows |
 
 The published build targets ES2022 and declares `engines.node >= 22`.
