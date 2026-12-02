@@ -11,6 +11,7 @@
 	},
 	"formatter": {
 		"enabled": true,
+		"includes": ["**", "!CHANGELOG.md"],
 		"indentStyle": "tab",
 		"lineWidth": 120
 	},
@@ -21,8 +22,14 @@
 			"arrowParentheses": "asNeeded"
 		}
 	},
+	"markdown": {
+		"formatter": {
+			"formatEmbeds": false
+		}
+	},
 	"linter": {
 		"enabled": true,
+		"includes": ["**", "!CHANGELOG.md"],
 		"domains": {
 			"project": "recommended",
 			"test": "recommended"
