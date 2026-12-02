@@ -6,9 +6,10 @@
  * - A zero or negative `length` produces an empty array.
  *
  * @param length The number of elements. Must be an integer.
- * @param sum The sum of all elements. Must be an integer.
+ * @param sum The sum of all elements. Must be a safe integer.
  * @returns The balanced array.
- * @throws {RangeError} If `length` or `sum` is not an integer.
+ * @throws {RangeError} If `length` or `sum` is not an integer, or if either is above `Number.MAX_SAFE_INTEGER`
+ * in absolute value, where the result could no longer add up to `sum` exactly.
  *
  * @example
  * createBalancedArray(5, 10) // [2, 2, 2, 2, 2]
@@ -25,8 +26,16 @@ export default function createBalancedArray(length: number, sum: number): number
 		return []
 	}
 
+	if (!Number.isSafeInteger(length)) {
+		throw new RangeError(`Length must be a safe integer, received ${String(length)}.`)
+	}
+
 	if (!Number.isInteger(sum)) {
 		throw new RangeError(`Sum must be an integer, received ${String(sum)}.`)
+	}
+
+	if (!Number.isSafeInteger(sum)) {
+		throw new RangeError(`Sum must be a safe integer, received ${String(sum)}.`)
 	}
 
 	const sign = sum < 0 ? -1 : 1
