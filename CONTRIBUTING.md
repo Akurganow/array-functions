@@ -63,7 +63,8 @@ that must be disabled needs a fix or a deletion, not a skip.
   preset is not used: on this code base it reports framework-specific rules (Qwik), style rules that contradict the
   module layout (`noDefaultExport`, `noMagicNumbers`) and false positives; strictness is added rule by rule instead.
   `nursery` rules are not enabled because they are excluded from Biome's semantic versioning. The Biome version is
-  pinned exactly, as its docs recommend, because even patch releases can change formatting.
+  pinned exactly, as its docs recommend, because even patch releases can change formatting. The formatter also covers
+  Markdown and YAML; `CHANGELOG.md` is excluded because release-it writes it.
 - `typescript` is the native TypeScript 7 compiler. It is used for type-checking only (`tsc --noEmit`). Because
   `isolatedDeclarations` is enabled, tsdown generates the declaration bundle with its own Oxc generator, so the
   published `.d.ts` files do not depend on the TypeScript version. `npm run typecheck` guarantees the declarations are
