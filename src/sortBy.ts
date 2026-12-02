@@ -9,7 +9,8 @@ import type { SortableKey, SortableOrder, SortableValue } from './types'
  * The input array is not modified. The sort is stable, so objects with equal values keep their relative order.
  * When the value under `key` is a function it is called with the object as `this` and its return value is compared.
  * `NaN` values compare equal to everything, so their position in the result is unspecified (as in 1.x).
- * `undefined` elements and holes are moved to the end without being compared, as by `Array.prototype.sort`.
+ * `undefined` elements and holes are moved to the end without being compared. Unlike `Array.prototype.sort`, which
+ * keeps holes, the result has an explicit `undefined` in place of each hole.
  * Empty and single-element arrays are returned as a copy without validation.
  *
  * @param items The objects to sort.
