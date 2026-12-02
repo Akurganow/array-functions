@@ -8,7 +8,7 @@
 A small, dependency-free set of typed helpers for working with arrays of objects: sorting, grouping, deduplicating and
 checking whether an array is already sorted.
 
-- **Zero dependencies**, under 3 kB gzipped.
+- **Zero dependencies**, about 3.5 kB gzipped per bundle (ESM or CommonJS), about 1 kB once minified and gzipped.
 - **ESM and CommonJS** builds with bundled type declarations.
 - **Runs everywhere**: tested on Node.js and Bun across Linux, macOS and Windows.
 - **Pure functions**: inputs are never mutated.
