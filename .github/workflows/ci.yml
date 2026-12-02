@@ -43,8 +43,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        # Active LTS and the latest release line; both aliases resolve at run time.
-        node: [lts/*, latest]
+        # Every supported Node.js release line from `engines.node` (>=22) upwards, by major version. When a new
+        # major line ships (each April), add it. When a line reaches end of life, drop it; raising `engines.node`
+        # to match is a breaking change and needs a major release.
+        node: [22, 24, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
