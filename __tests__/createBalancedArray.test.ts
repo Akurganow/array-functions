@@ -59,9 +59,27 @@ describe('createBalancedArray', () => {
 		expect(() => createBalancedArray(3, Number.POSITIVE_INFINITY)).toThrow(RangeError)
 	})
 
+	test('throws for a length or sum that is not a safe integer', () => {
+		// `2 ** 60 + 1` is stored as `2 ** 60`, which is why the inputs lose precision.
+		expect(() => createBalancedArray(2, 2 ** 60 + 1)).toThrow(RangeError)
+		expect(() => createBalancedArray(2, 2 ** 60)).toThrow(`Sum must be a safe integer, received ${String(2 ** 60)}.`)
+		expect(() => createBalancedArray(2, -(2 ** 53))).toThrow(RangeError)
+		expect(() => createBalancedArray(2 ** 53, 1)).toThrow(RangeError)
+		expect(() => createBalancedArray(2 ** 53, 1)).toThrow(`Length must be a safe integer, received ${String(2 ** 53)}.`)
+	})
+
+	test('accepts the largest safe integers', () => {
+		const array = createBalancedArray(2, Number.MAX_SAFE_INTEGER)
+
+		expect(array).toEqual([2 ** 52, 2 ** 52 - 1])
+		expect(array.reduce((total, value) => total + value, 0)).toBe(Number.MAX_SAFE_INTEGER)
+		expect(createBalancedArray(1, Number.MIN_SAFE_INTEGER)).toEqual([Number.MIN_SAFE_INTEGER])
+	})
+
 	test('keeps the empty-array result for a non-positive length regardless of sum', () => {
 		expect(createBalancedArray(0, 1.5)).toEqual([])
 		expect(createBalancedArray(-1, Number.NaN)).toEqual([])
+		expect(createBalancedArray(-(2 ** 60), 2 ** 60)).toEqual([])
 	})
 
 	test('handles large differences between length and sum', () => {
