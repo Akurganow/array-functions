@@ -20,18 +20,18 @@ npm ci
 
 ## Scripts
 
-| Command                             | What it does                                                                                                                             |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run check`                     | Runs everything below in order: lint, typecheck, tests, build and package checks.                                                        |
-| `npm run lint` / `npm run lint:fix` | [Biome](https://biomejs.dev/): lint, formatting and import order in one pass. Warnings fail the check (`info`-level diagnostics do not). |
-| `npm run format`                    | Rewrites files with the Biome formatter (tabs, single quotes, semicolons only where ASI needs them).                                     |
-| `npm run typecheck`                 | `tsc --noEmit` over sources, tests and the TypeScript config files.                                                                      |
-| `npm test` / `npm run test:watch`   | Unit and type tests with [Vitest](https://vitest.dev/) on Node.js.                                                                       |
-| `npm run test:coverage`             | The same with V8 coverage. Coverage must stay at 100 %.                                                                                  |
-| `npm run test:bun`                  | The same test files on Bun's built-in runner (`bun test`).                                                                               |
-| `npm run build`                     | Builds ESM, CommonJS and type declarations into `dist/` with [tsdown](https://tsdown.dev/).                                              |
-| `npm run check:package`             | Validates the published package with [publint](https://publint.dev/) and [Are the types wrong?](https://arethetypeswrong.github.io/).    |
-| `npm run smoke`                     | Loads the built package on Node.js and Bun and exercises every export.                                                                   |
+| Command                             | What it does                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run check`                     | Runs lint, typecheck, tests with coverage (`test:coverage`), build and package checks, in that order. Fails if coverage drops below 100 %. |
+| `npm run lint` / `npm run lint:fix` | [Biome](https://biomejs.dev/): lint, formatting and import order in one pass. Warnings fail the check (`info`-level diagnostics do not).   |
+| `npm run format`                    | Rewrites files with the Biome formatter (tabs, single quotes, semicolons only where ASI needs them).                                       |
+| `npm run typecheck`                 | `tsc --noEmit` over sources, tests and the TypeScript config files.                                                                        |
+| `npm test` / `npm run test:watch`   | Unit and type tests with [Vitest](https://vitest.dev/) on Node.js.                                                                         |
+| `npm run test:coverage`             | The same with V8 coverage. Coverage must stay at 100 %.                                                                                    |
+| `npm run test:bun`                  | The same test files on Bun's built-in runner (`bun test`).                                                                                 |
+| `npm run build`                     | Builds ESM, CommonJS and type declarations into `dist/` with [tsdown](https://tsdown.dev/).                                                |
+| `npm run check:package`             | Validates the published package with [publint](https://publint.dev/) and [Are the types wrong?](https://arethetypeswrong.github.io/).      |
+| `npm run smoke`                     | Loads the built package on Node.js and Bun and exercises every export.                                                                     |
 
 ## How the cross-runtime tests work
 
