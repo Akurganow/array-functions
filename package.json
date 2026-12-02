@@ -1,6 +1,6 @@
 {
 	"name": "@plq/array-functions",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "A set of frequently used functions for working with arrays, for sorting, filtering or checking the state of an array",
 	"keywords": [
 		"javascript",

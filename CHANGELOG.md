@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1](https://github.com/Akurganow/array-functions/compare/2.0.0...2.0.1) (2026-12-02)
+
+### Bug Fixes
+
+* **createBalancedArray:** reject lengths and sums that are not safe integers ([4e917f8](https://github.com/Akurganow/array-functions/commit/4e917f8d115abf57371b0219626a32612387c528))
+* **filterBySameKeyValue:** compare key values with SameValueZero ([6df4ff2](https://github.com/Akurganow/array-functions/commit/6df4ff26ee4712d87117b9732686c5efe9554e99))
+* **sortBy:** throw a clear TypeError for null elements ([737c805](https://github.com/Akurganow/array-functions/commit/737c805b83b533d0fdfa1f3b980d8f545f2090d1))
+
 ## [2.0.0](https://github.com/Akurganow/array-functions/compare/1.5.1...2.0.0) (2026-09-06)
 
 ### ⚠ BREAKING CHANGES
