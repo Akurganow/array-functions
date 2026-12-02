@@ -3,6 +3,8 @@ name: Copilot Setup Steps
 on:
   workflow_dispatch:
   push:
+    # Branches only: without a `branches` filter every tag push runs it, because `paths` is not evaluated for tags.
+    branches: ["**"]
     paths:
       - .github/workflows/copilot-setup-steps.yml
   pull_request:
