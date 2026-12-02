@@ -106,6 +106,35 @@ describe('sortBy', () => {
 		expect(() => sortBy(items, 'id')).toThrow('Types are not equal')
 	})
 
+	test('throws for an array of two or more elements that contains null', () => {
+		const items = [null, { id: 1 }] as unknown as Array<{ id: number }>
+
+		expect(() => sortBy(items, 'id')).toThrow(TypeError)
+		expect(() => sortBy(items, 'id')).toThrow('Array is not an array of objects.')
+		expect(() => sortBy([{ id: 1 }, null] as unknown as Array<{ id: number }>, 'id', 'asc')).toThrow(
+			'Array is not an array of objects.',
+		)
+	})
+
+	test('moves undefined elements to the end without comparing them', () => {
+		const items = [{ id: 2 }, undefined, { id: 1 }] as unknown as Array<{ id: number }>
+
+		expect(sortBy(items, 'id', 'asc')).toEqual([{ id: 1 }, { id: 2 }, undefined])
+	})
+
+	test('sorts functions by a property', () => {
+		const first = Object.assign(() => 'first', { id: 1 })
+		const second = Object.assign(() => 'second', { id: 2 })
+
+		expect(sortBy([first, second], 'id')).toEqual([second, first])
+	})
+
+	test('does not validate an empty or single-element array', () => {
+		const items = [null] as unknown as Array<{ id: number }>
+
+		expect(sortBy(items, 'id')).toEqual([null])
+	})
+
 	test('not a string or number', () => {
 		const items = [{ id: {} }, { id: {} }]
 
