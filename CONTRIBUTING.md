@@ -89,7 +89,7 @@ A `feat` bumps the minor version, a `fix` the patch version, and a `BREAKING CHA
 ## Pull requests
 
 - Open the pull request against `main`.
-- CI runs lint, typecheck, the Node.js (active LTS and latest) and Bun (two most recent minor lines) test matrix on
+- CI runs lint, typecheck, the Node.js (22, 24 and 26) and Bun (two most recent minor lines) test matrix on
   Linux, macOS and Windows, and a package verification job. All of them must pass.
 - Dependency updates are proposed weekly by [Dependabot](https://docs.github.com/en/code-security/dependabot) with a
   14-day cooldown after each release; they are reviewed and merged by hand. Biome and TypeScript are excluded from the
