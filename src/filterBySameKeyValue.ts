@@ -1,6 +1,10 @@
 /**
  * A predicate for `Array.prototype.filter` that keeps only the first object for each distinct value of the given key.
  *
+ * Values are compared with the same-value-zero algorithm used by `Set` and `Map`, as in `getUniqueValues` and
+ * `splitByKeyValue`: `1` and `'1'` are distinct, objects are compared by reference, `0` equals `-0`, and `NaN` equals
+ * `NaN`.
+ *
  * Bind the key with an arrow function and pass the result to `filter`.
  *
  * @param value The current object.
@@ -19,5 +23,11 @@ export default function filterBySameKeyValue<T extends object>(
 	array: readonly T[],
 	key: keyof T,
 ): boolean {
-	return index === array.findIndex(item => item[key] === value[key])
+	const target = value[key]
+
+	return index === array.findIndex(item => isSameValueZero(item[key], target))
+}
+
+function isSameValueZero(a: unknown, b: unknown): boolean {
+	return a === b || (Number.isNaN(a) && Number.isNaN(b))
 }
