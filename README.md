@@ -222,7 +222,9 @@ createBalancedArray(0, 10) // []
 ```
 
 Throws a `RangeError` when `length` is not an integer. For a positive `length`, it also throws when `length` or
-`sum` is not a safe integer (`Number.isSafeInteger`). A zero or negative `length` returns `[]` without checking `sum`.
+`sum` is not a safe integer (`Number.isSafeInteger`), or when `length` exceeds `4294967295`, the engine's maximum
+array length. A length within the limit can still run out of memory. A zero or negative `length` returns `[]`
+without checking `sum`.
 
 ### Types
 
