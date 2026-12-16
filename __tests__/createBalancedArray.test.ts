@@ -68,6 +68,14 @@ describe('createBalancedArray', () => {
 		expect(() => createBalancedArray(2 ** 53, 1)).toThrow(`Length must be a safe integer, received ${String(2 ** 53)}.`)
 	})
 
+	test('throws for a length above the engine maximum', () => {
+		expect(() => createBalancedArray(2 ** 32, 1)).toThrow('Length must not exceed 4294967295, received 4294967296.')
+		expect(() => createBalancedArray(Number.MAX_SAFE_INTEGER, 1)).toThrow(
+			`Length must not exceed 4294967295, received ${String(Number.MAX_SAFE_INTEGER)}.`,
+		)
+		expect(createBalancedArray(4, 10)).toEqual([3, 3, 2, 2])
+	})
+
 	test('accepts the largest safe integers', () => {
 		const array = createBalancedArray(2, Number.MAX_SAFE_INTEGER)
 
